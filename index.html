@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Glow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Reset & Global ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fafafa;
+    }
+    a {
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #e91e63;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links li a {
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links li a:hover {
+      color: #e91e63;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .search-box input {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      outline: none;
+    }
+    .search-box button {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      background-color: #e91e63;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .search-box button:hover {
+      background-color: #c2185b;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 3rem 0;
+      display: flex;  
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: #f8bbd0; /* background warna */
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+    .hero-text h1 span {
+      color: #e91e63;
+    }
+    .hero-text p {
+      margin-bottom: 1.5rem;
+      color: #555;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    .btn {
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn-primary {
+      background: #e91e63;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #c2185b;
+    }
+    .btn-ghost {
+      border: 2px solid #e91e63;
+      color: #e91e63;
+    }
+    .btn-ghost:hover {
+      background: #e91e63;
+      color: #fff;
+    }
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+
+    /* ===== Section & Cards ===== */
+    .section {
+      padding: 3rem 0;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .section-head h2 {
+      font-size: 2rem;
+      color: #e91e63;
+    }
+    .section-head p {
+      color: #777;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card-body {
+      padding: 1rem;
+      text-align: center;
+    }
+    .card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #e91e63;
+      margin-bottom: 1rem;
+    }
+    .btn-secondary {
+      background: #f8bbd0;
+      color: #333;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .btn-secondary:hover {
+      background: #e91e63;
+      color: #fff;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #fff;
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      border-top: 1px solid #eee;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">Beauty Glow</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#highlight">Best Seller</a></li>
+      <!-- Link Koleksi diarahkan ke page baru -->
+      <li><a href="koleksi.html">Koleksi</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div class="search-box">
+      <input type="text" placeholder="Cari produk..." id="searchInput">
+      <button onclick="searchProduct()">Cari</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero container">
+  <div class="hero-text">
+    <h1>Cerah, Sehat, <span>Berani</span>.</h1>
+    <p>Temukan koleksi kosmetik & skincare premium dengan bahan yang lembut untuk kulitmu.</p>
+    <div class="hero-actions">
+      <a href="products.html" class="btn btn-primary">Belanja Sekarang</a>
+      <!-- Tombol lihat koleksi diarahkan ke page koleksi.html -->
+      <a href="koleksi.html" class="btn btn-ghost">Lihat Koleksi</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="assets/images/pink.jpg" alt="Kosmetik" />
+  </div>
+</section>
+
+<!-- Highlight -->
+<section class="section" id="highlight">
+  <div class="container">
+    <div class="section-head">
+      <h2>Best Sellers</h2>
+      <p>Favorit pelanggan minggu ini</p>
+    </div>
+    <div class="grid" id="productGrid">
+      <article class="card">
+        <img src="assets/images/liptint2.jpg" alt="Kosmetik Favorit" />
+        <div class="card-body">
+          <h3>Kosmetik Favorit</h3>
+          <p class="price">Rp199.000</p>
+          <a href="detail-fav.html" class="btn-secondary">Detail</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/Nacificserum.jpg" alt="Serum" />
+        <div class="card-body">
+          <h3>Nacific Serum</h3>
+          <p class="price">Rp129.000</p>
+          <a href="detail-serum.html" class="btn-secondary">Detail</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/wardah.jpg" alt="Lip Tint" />
+        <div class="card-body">
+          <h3>Wardah Lip Tint</h3>
+          <p class="price">Rp59.000</p>
+          <a href="detail-liptint.html" class="btn-secondary">Detail</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/images/cuhion2.jpg" alt="Cushion" />
+        <div class="card-body">
+          <h3>Skintific Cushion</h3>
+          <p class="price">Rp169.000</p>
+          <a href="detail-cushion.html" class="btn-secondary">Detail</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Beauty Glow | All rights reserved</p>
+</footer>
+
+<script>
+  function searchProduct() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll("#productGrid .card");
+    cards.forEach(card => {
+      let title = card.querySelector("h3").innerText.toLowerCase();
+      card.style.display = title.includes(input) ? "block" : "none";
+    });
+  }
+</script>
+
+</body>
+</html>
